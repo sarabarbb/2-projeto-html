@@ -1,0 +1,45 @@
+html, body {
+    margin: 0.2;
+}
+body {
+    font-family: Helvetica, sans-serif; size: 14px;
+    background-color: #324726;
+    display: flex;
+    justify-content: center;
+}
+
+.wrapper {
+    width: 1000px;
+    display: flex;
+    margin: 0.5px auto;
+    background-color: rgb(197, 123, 101);
+}
+.main {
+    display: flex;
+    flex-flow: column;
+    width: 80%;
+}
+.menu {
+    ont-family: Helvetica, sans-serif; size: 14px;
+    width: 15%;
+    background-color: rgb(197, 123, 101);
+    padding: 10px 15px 2px;   
+}
+.header {
+    font-family: Helvetica, sans-serif; size: 14px;
+    background-color: rgb(238, 236, 214);
+    min-height: 50px;
+    padding: 20px;
+}
+.content {
+    font-family: Helvetica, sans-serif; size: 14px;
+    background-color: rgb(238, 236, 214);
+    min-height: 430px;
+    padding: 20px;
+}
+.footer {
+    font-family: Helvetica, sans-serif; size: 9px; align-items: left;
+    background-color: rgb(236, 236, 214);
+    min-height: 150px;
+    column-count: 2;
+}
