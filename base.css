@@ -59,13 +59,32 @@ input, textarea {
     .menu a:hover {
         color: var(--cor-secundaria);
     }
-    .h1, h2 {
-        color: var(--cor-primaria);
+    h1 {
+        color: var(--cor-secundaria);
         margin-bottom: 15px;
     }
-        p, ul {
+    p, ul {
+        list-style-type: none; /* Remove as bolinhas das listas */
         margin-bottom: 15px;
     }
+    table {
+    width: 80%;
+    border: 1px solid var(--cor-primaria);
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin: 20px auto;
+    }
+    thead {
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo);
+        border: 1px solid var(--cor-primaria);
+    }
+    tbody tr:hover {
+        background-color: var(--cor-secundaria);
+        color: var(--cor-fundo);
+        border: 1px solid var(--cor-primaria);
+        hover: background-color: var(--cor-secundaria);
+    } 
     .footer {
     text-align: center;
     padding: 20px;
