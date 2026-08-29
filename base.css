@@ -1,45 +1,85 @@
 html, body {
-    margin: 0.2;
+    margin: 0;
 }
-body {
-    font-family: Helvetica, sans-serif; size: 14px;
-    background-color: #324726;
-    display: flex;
-    justify-content: center;
+:root {
+    --cor-primaria: #333638;
+    --cor-secundaria: #2A9D8F;
+    --cor-fundo: #FAF7F2;
+    --cor-texto: #1C2024;
+    --fonte-principal: 'Arial', sans-serif;
+}
+/* Reset básico para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.wrapper {
-    width: 1000px;
-    display: flex;
-    margin: 0.5px auto;
-    background-color: rgb(197, 123, 101);
+/* Aplicando as variáveis no corpo da página */
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+    padding: 20px; /* Nosso espaço interno para telas de celular 📱 */
 }
-.main {
-    display: flex;
-    flex-flow: column;
-    width: 80%;
+input, textarea {
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 15px;
+    border: 1px solid var(--cor-secundaria); /* Cria uma borda cinza clara e discreta */
+    border-radius: 5px; /* Deixa os cantos levemente arredondados */
+    font-family: var(--fonte-principal); /* Garante que os campos usem a mesma fonte do site */
 }
-.menu {
-    ont-family: Helvetica, sans-serif; size: 14px;
-    width: 15%;
-    background-color: rgb(197, 123, 101);
-    padding: 10px 15px 2px;   
-}
-.header {
-    font-family: Helvetica, sans-serif; size: 14px;
-    background-color: rgb(238, 236, 214);
-    min-height: 50px;
+
+/* Aqui em cima estão as regras de celular (o *, o body, etc) */
+
+/* Regras para telas maiores 🖥️ */
+@media (min-width: 768px) {
+    .container {
+    text-align: center;
+    padding: 50px 20px; /* Cria um espaço grande em cima/embaixo e um menor nas laterais */
+    }
+    .menu {
+        display: flex;
+        align-items: center; /* Alinha a logo e os links na mesma altura */
+        justify-content: space-between; /* Controla o espaço horizontal */
+    }
+    .menu ul {
+        list-style: none; /* Remove as bolinhas */
+        padding: 0;       /* Remove o espaço extra da esquerda */
+        display: flex;    /* Coloca os links lado a lado na mesma linha*/
+        gap: 20px;          /* Espaço entre os links */
+    }
+    .menu a {
+        color: var(--cor-primaria);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .menu a:hover {
+        color: var(--cor-secundaria);
+    }
+    .h1, h2 {
+        color: var(--cor-primaria);
+        margin-bottom: 15px;
+    }
+        p, ul {
+        margin-bottom: 15px;
+    }
+    .footer {
+    text-align: center;
     padding: 20px;
+    font-size: 0.9em; /* Deixa a fonte levemente menor que o texto normal */
+    background-color: var(--cor-primaria);
+    color: white; /* Deixa a cor do texto branca */
+    }
+    input[type="submit"], input[type="reset"] {
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer; /* Muda a setinha do mouse para a mão de clique */
+    font-weight: bold;
 }
-.content {
-    font-family: Helvetica, sans-serif; size: 14px;
-    background-color: rgb(238, 236, 214);
-    min-height: 430px;
-    padding: 20px;
-}
-.footer {
-    font-family: Helvetica, sans-serif; size: 9px; align-items: left;
-    background-color: rgb(236, 236, 214);
-    min-height: 150px;
-    column-count: 2;
 }
