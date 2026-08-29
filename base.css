@@ -1,6 +1,8 @@
-html, body {
+html,
+body {
     margin: 0;
 }
+
 :root {
     --cor-primaria: #333638;
     --cor-secundaria: #2A9D8F;
@@ -8,6 +10,7 @@ html, body {
     --cor-texto: #1C2024;
     --fonte-principal: 'Arial', sans-serif;
 }
+
 /* Reset básico para todos os elementos */
 * {
     margin: 0;
@@ -21,15 +24,29 @@ body {
     color: var(--cor-texto);
     font-family: var(--fonte-principal);
     line-height: 1.6;
-    padding: 20px; /* Nosso espaço interno para telas de celular 📱 */
+    padding: 20px;
+    /* Nosso espaço interno para telas de celular 📱 */
 }
-input, textarea {
+
+input {
     padding: 12px;
     width: 100%;
     margin-bottom: 15px;
-    border: 1px solid var(--cor-secundaria); /* Cria uma borda cinza clara e discreta */
-    border-radius: 5px; /* Deixa os cantos levemente arredondados */
-    font-family: var(--fonte-principal); /* Garante que os campos usem a mesma fonte do site */
+    border: 1px solid var(--cor-secundaria);
+    /* Cria uma borda cinza clara e discreta */
+    border-radius: 5px;
+    /* Deixa os cantos levemente arredondados */
+    font-family: var(--fonte-principal);
+    /* Garante que os campos usem a mesma fonte do site */
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    max-width: 100%;
+    /* Impede que ele ultrapasse a largura máxima da caixa */
+    box-sizing: border-box;
+    /* Garante que o padding não faça ele "vazar" */
 }
 
 /* Aqui em cima estão as regras de celular (o *, o body, etc) */
@@ -37,68 +54,256 @@ input, textarea {
 /* Regras para telas maiores 🖥️ */
 @media (min-width: 768px) {
     .container {
-    text-align: center;
-    padding: 50px 20px; /* Cria um espaço grande em cima/embaixo e um menor nas laterais */
+        text-align: center;
+        padding: 50px 20px;
+        /* Cria um espaço grande em cima/embaixo e um menor nas laterais */
     }
+
     .menu {
         display: flex;
-        align-items: center; /* Alinha a logo e os links na mesma altura */
-        justify-content: space-between; /* Controla o espaço horizontal */
+        align-items: center;
+        /* Alinha a logo e os links na mesma altura */
+        justify-content: space-between;
+        /* Controla o espaço horizontal */
     }
+
     .menu ul {
-        list-style: none; /* Remove as bolinhas */
-        padding: 0;       /* Remove o espaço extra da esquerda */
-        display: flex;    /* Coloca os links lado a lado na mesma linha*/
-        gap: 20px;          /* Espaço entre os links */
+        list-style: none;
+        /* Remove as bolinhas */
+        padding: 0;
+        /* Remove o espaço extra da esquerda */
+        display: flex;
+        /* Coloca os links lado a lado na mesma linha*/
+        gap: 20px;
+        /* Espaço entre os links */
     }
+
     .menu a {
         color: var(--cor-primaria);
         text-decoration: none;
         font-weight: bold;
     }
+
     .menu a:hover {
         color: var(--cor-secundaria);
     }
+
     h1 {
         color: var(--cor-secundaria);
         margin-bottom: 15px;
     }
-    p, ul {
-        list-style-type: none; /* Remove as bolinhas das listas */
+
+    p,
+    ul {
+        list-style-type: none;
+        /* Remove as bolinhas das listas */
         margin-bottom: 15px;
     }
+
     table {
-    width: 80%;
-    border: 1px solid var(--cor-primaria);
-    border-collapse: collapse;
-    font-family: Arial, sans-serif;
-    margin: 20px auto;
+        width: 80%;
+        border: 1px solid var(--cor-primaria);
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        margin: 20px auto;
     }
+
     thead {
         background-color: var(--cor-primaria);
         color: var(--cor-fundo);
         border: 1px solid var(--cor-primaria);
     }
+
     tbody tr:hover {
         background-color: var(--cor-secundaria);
         color: var(--cor-fundo);
         border: 1px solid var(--cor-primaria);
-        hover: background-color: var(--cor-secundaria);
-    } 
-    .footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9em; /* Deixa a fonte levemente menor que o texto normal */
-    background-color: var(--cor-primaria);
-    color: white; /* Deixa a cor do texto branca */
     }
-    input[type="submit"], input[type="reset"] {
-    background-color: var(--cor-secundaria);
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 5px;
-    cursor: pointer; /* Muda a setinha do mouse para a mão de clique */
-    font-weight: bold;
-}
+
+    .footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9em;
+        /* Deixa a fonte levemente menor que o texto normal */
+        background-color: var(--cor-secundaria);
+        color: var(--cor-primaria);
+        /* Deixa a cor do texto branca */
+    }
+
+    input[type="submit"],
+    input[type="reset"] {
+        background-color: var(--cor-secundaria);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        /* Muda a setinha do mouse para a mão de clique */
+        font-weight: bold;
+    }
+
+    input[type="submit"]:hover {
+        background-color: var(--cor-secundaria);
+        color: var(--cor-fundo);
+        border: 3px solid var(--cor-primaria);
+
+    }
+
+    input[type="reset"]:hover {
+        background-color: var(--cor-secundaria);
+        color: var(--cor-fundo);
+        border: 3px solid var(--cor-primaria);
+    }
+
+    /* A caixa mãe que segura o fundo */
+    .header.inicio {
+        position: relative;
+        /* Essencial para o truque funcionar */
+        height: 300px;
+        /* Sua altura definida */
+        width: 100%;
+        overflow: hidden;
+        /* Garante que nada saia da borda */
+    }
+
+    /* O "falso elemento" que carrega a imagem transparente */
+    .header.inicio::before {
+        content: "";
+        /* Obrigatório para pseudo-elementos */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* Movemos os estilos da imagem para cá */
+        background-image: url('imagens/home.png');
+        background-size: cover;
+        background-position: center;
+
+        /* AQUI ESTÁ A MÁGICA DA TRANSPARÊNCIA */
+        opacity: 0.9;
+        /* 0.0 é invisível, 1.0 é totalmente opaco. Teste valores como 0.2 ou 0.3 */
+
+        z-index: -1;
+        /* Joga a imagem para trás de qualquer conteúdo */
+    }
+
+    /* A caixa mãe que segura o fundo */
+    .header.sobre {
+        position: relative;
+        /* Essencial para o truque funcionar */
+        height: 300px;
+        /* Sua altura definida */
+        width: 100%;
+        overflow: hidden;
+        /* Garante que nada saia da borda */
+    }
+
+    /* O "falso elemento" que carrega a imagem transparente */
+    .header.sobre::before {
+        content: "";
+        /* Obrigatório para pseudo-elementos */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* Movemos os estilos da imagem para cá */
+        background-image: url('imagens/sobre.png');
+        background-size: cover;
+        background-position: center;
+
+        /* AQUI ESTÁ A MÁGICA DA TRANSPARÊNCIA */
+        opacity: 0.9;
+        /* 0.0 é invisível, 1.0 é totalmente opaco. Teste valores como 0.2 ou 0.3 */
+
+        z-index: -1;
+        /* Joga a imagem para trás de qualquer conteúdo */
+    }
+
+    /* A caixa mãe que segura o fundo */
+    .header.horario {
+        position: relative;
+        /* Essencial para o truque funcionar */
+        height: 300px;
+        /* Sua altura definida */
+        width: 100%;
+        overflow: hidden;
+        /* Garante que nada saia da borda */
+    }
+
+    /* O "falso elemento" que carrega a imagem transparente */
+    .header.horario::before {
+        content: "";
+        /* Obrigatório para pseudo-elementos */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* Movemos os estilos da imagem para cá */
+        background-image: url('imagens/horario.jpg');
+        background-size: cover;
+        background-position: center;
+
+        /* AQUI ESTÁ A MÁGICA DA TRANSPARÊNCIA */
+        opacity: 0.9;
+        /* 0.0 é invisível, 1.0 é totalmente opaco. Teste valores como 0.2 ou 0.3 */
+
+        z-index: -1;
+        /* Joga a imagem para trás de qualquer conteúdo */
+    }
+
+    /* A caixa mãe que segura o fundo */
+    .header.contato {
+        position: relative;
+        /* Essencial para o truque funcionar */
+        height: 300px;
+        /* Sua altura definida */
+        width: 100%;
+        overflow: hidden;
+        /* Garante que nada saia da borda */
+    }
+
+    /* O "falso elemento" que carrega a imagem transparente */
+    .header.contato::before {
+        content: "";
+        /* Obrigatório para pseudo-elementos */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        /* Movemos os estilos da imagem para cá */
+        background-image: url('imagens/contato.png');
+        background-size: cover;
+        background-position: center;
+
+        /* AQUI ESTÁ A MÁGICA DA TRANSPARÊNCIA */
+        opacity: 0.9;
+        /* 0.0 é invisível, 1.0 é totalmente opaco. Teste valores como 0.2 ou 0.3 */
+
+        z-index: -1;
+        /* Joga a imagem para trás de qualquer conteúdo */
+    }
+
+    .logo a {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+    }
+
+    .logo a img {
+        width: 130px;
+        height: auto;
+    }
+
+    label {
+        display: block;
+        margin: 5px;
+    }
 }
